@@ -12,7 +12,7 @@ let cur = pts.findIndex((p) => p.s === 'bad' && Math.abs(p.z) < 4);
 const say = (i) => { const p = pts[i]; read.dataset.s = p.s; read.replaceChildren(Object.assign(document.createElement('b'), { textContent: `${day(p.d)}: ${num(p.v, 2)} ${C.gt}, ${C.z} = ${num(p.z, 2)}` }), C[p.s]); };
 const el = (n, a, t) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); if (t != null) e.textContent = t; return e; };
 function draw() {
-  const W = svg.clientWidth, Hh = svg.clientHeight; if (!W) return;
+  const W = svg.clientWidth, Hh = svg.clientHeight; if (W < 120) return; // меньше ширины подписей: рисовать негде, размер ещё не готов
   svg.setAttribute('viewBox', `0 0 ${W} ${Hh}`); const keep = svg.contains(document.activeElement); svg.replaceChildren();
   const small = W < 640, R = small ? 62 : 132, T = 14, B = 30, max = 4.6;
   const y = (z) => T + (max - z) / (2 * max) * (Hh - T - B), x = (i) => 14 + i * (W - R - 28) / (pts.length - 1);
