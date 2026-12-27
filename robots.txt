@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://armantoleuov60-dotcom.github.io/tekser-qc-site/sitemap.xml
